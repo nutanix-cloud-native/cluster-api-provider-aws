@@ -1,3 +1,5 @@
+version: 2
+
 builds:
 # clusterctl-aws
 # - id: "clusterctl-aws"
