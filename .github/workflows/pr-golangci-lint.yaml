@@ -28,7 +28,10 @@ jobs:
       - name: golangci-lint
         uses: golangci/golangci-lint-action@1e7e51e771db61008b38414a730f564565cf7c20 # tag=v9.2.0
         with:
+          # The v2.7.0 release binary is built with Go 1.25 and panics when the
+          # toolchain is Go 1.26. Install from source with the job's Go instead.
           version: v2.7.0
+          install-mode: goinstall
           working-directory: ${{matrix.working-directory}}
       - name: Lint API
         run: make lint-api
